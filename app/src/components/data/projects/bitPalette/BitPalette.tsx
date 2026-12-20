@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import { StyledCompProps } from '../../../helper/types';
 import styled from 'styled-components';
 import { BitPaletteSizes, BitPaletteSizeType, TemplateKeys, Templates } from './constants/Palettes';
@@ -14,11 +14,12 @@ import { usePresetFromParams } from './hooks/usePresetFromParams';
 import BitPalettePaletteContainer from './bitPaletteContainer/BitPalettePaletteContainer';
 import ColumnsContainer from '../../../grid/ColumnsContainer';
 import TextButton from '../gifMaker/TextButton';
-import { faChessBoard, faTrash } from '@fortawesome/free-solid-svg-icons';
+import {faChessBoard, faSave, faTrash} from '@fortawesome/free-solid-svg-icons';
 import { getRandomInt } from '../../../helper/math';
 import { Color } from '../../../config/color';
 import Modal from '../../../modal/Modal';
 import { faExpand } from '@fortawesome/free-solid-svg-icons/faExpand';
+import {elementToImage} from "./helper/saveHtmlAsImage";
 
 interface BitPaletteProps extends StyledCompProps {
   defaultSize?: BitPaletteSizeType;
@@ -146,7 +147,7 @@ function BitPalette({ className, defaultSize = 8, defaultPaletteId = 0, defaultP
       <BorderContainer
         collapsedState={collapsedState}
       ></BorderContainer>
-      <BorderContainer><ColorItemGrid size={imageSize}>{colorRects}</ColorItemGrid></BorderContainer>
+      <BorderContainer><ColorItemGrid id={"bit-palette-main-image-container"} size={imageSize}>{colorRects}</ColorItemGrid></BorderContainer>
       <BorderContainer>
         <div className={'bitpalette-settings-container'}>
           <SelectionField label={'Palettengröße'} state={paletteSizeState} options={[2, 3, 4, 5, 6, 7, 8]} />
@@ -166,6 +167,15 @@ function BitPalette({ className, defaultSize = 8, defaultPaletteId = 0, defaultP
                 }
               }}
             />
+            <TextButton content={'Speichern'} icons={[faSave]} onClick={async () => {
+              const imageContainer = document.getElementById("bit-palette-main-image-container");
+              if(!imageContainer) return;
+              const url = await elementToImage(imageContainer);
+              const link = document.createElement("a");
+              link.href = url;
+              link.download = "container.png";
+              link.click();
+            }} />
             <TextButton content={'Randomize'} icons={[faChessBoard]} onClick={() => {
               let newValue = '';
               for (let i = 0; i < imageSize * imageSize; i++) {

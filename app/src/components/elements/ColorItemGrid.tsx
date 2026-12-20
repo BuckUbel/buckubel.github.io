@@ -1,4 +1,4 @@
-import React from "react";
+import React, {LegacyRef} from "react";
 import styled from "styled-components";
 import {StyledCompProps} from "../helper/types";
 
@@ -6,11 +6,12 @@ import {StyledCompProps} from "../helper/types";
 interface ColorItemGridProps extends StyledCompProps {
   size: number;
   pixelSize?: number;
+  id?: string
 }
 
-function ColorItemGrid({className, children}: ColorItemGridProps) {
+function ColorItemGrid({className, children, id}: ColorItemGridProps) {
   return (
-    <div className={className + " color-item-grid"}>
+    <div id={id} className={className + " color-item-grid"}>
       {children}
     </div>
   );
