@@ -8,7 +8,8 @@ function getSrcAlphabet(size: number) {
 export const TARGET_ALPHABET_NUMBERS: string[] = Array.from({ length: 10 }, (_, index) => String.fromCharCode(48 + index));
 export const TARGET_ALPHABET_BIG_LETTERS: string[] = Array.from({ length: 26 }, (_, index) => String.fromCharCode(65 + index));
 export const TARGET_ALPHABET_LITTLE_LETTERS: string[] = Array.from({ length: 26 }, (_, index) => String.fromCharCode(97 + index));
-export const TARGET_ALPHABET_OTHERS1: string[] = Array.from({ length: 16 }, (_, index) => String.fromCharCode(32 + index));
+export const TARGET_ALPHABET_OTHERS0: string[] = Array.from({ length: 1 }, (_, index) => String.fromCharCode(33 + index));
+export const TARGET_ALPHABET_OTHERS1: string[] = Array.from({ length: 12 }, (_, index) => String.fromCharCode(36 + index));
 export const TARGET_ALPHABET_OTHERS2: string[] = Array.from({ length: 7 }, (_, index) => String.fromCharCode(58 + index));
 export const TARGET_ALPHABET_OTHERS3: string[] = Array.from({ length: 6 }, (_, index) => String.fromCharCode(91 + index));
 export const TARGET_ALPHABET_OTHERS4: string[] = Array.from({ length: 4 }, (_, index) => String.fromCharCode(123 + index));
@@ -17,6 +18,10 @@ export const TARGET_ALPHABET: string[] = [
   ...TARGET_ALPHABET_NUMBERS,
   ...TARGET_ALPHABET_BIG_LETTERS,
   ...TARGET_ALPHABET_LITTLE_LETTERS,
+  ...TARGET_ALPHABET_OTHERS0,
+  // "%20" Leerzeichen,
+  // "%21" Anführungszeichen,
+  // "%22" Hashtag,
   ...TARGET_ALPHABET_OTHERS1,
   ...TARGET_ALPHABET_OTHERS2,
   ...TARGET_ALPHABET_OTHERS3,
@@ -25,6 +30,11 @@ export const TARGET_ALPHABET: string[] = [
 
 const ERROR_TEXT = 'ERROR!';
 
+const URL_TOKEN_ALIASES: Record<string, string> = {
+  '%20': ' ',
+  '%22': '"',
+  '%23': '#',
+};
 export function useCompression(imageSize: number, paletteSize: number, trgAlphabet: readonly string[] = TARGET_ALPHABET) {
 
   let replaceCodes: { [code: string]: number } = {};
