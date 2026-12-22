@@ -10,13 +10,13 @@ function PokeUbel(props: PokeUbelProps) {
   return (
     <div className={props.className}>
       <div>
-        <a href={"https://buckubel.github.io/pokeubel/"} target="_blank" rel="noopener noreferrer">
+        <a href={"https://buckubel.github.io/PokeUbel/"} target="_blank" rel="noopener noreferrer">
           <img src={pokeubel} alt={"Bild von Kana Pro 2"}/>
         </a>
         <p>
           Visit my cool pokemon website to boost yur adventure!
         </p>
-        <a href={"https://buckubel.github.io/pokeubel/"} target="_blank" rel="noopener noreferrer">
+        <a href={"https://buckubel.github.io/PokeUbel/"} target="_blank" rel="noopener noreferrer">
           START YOUR JOURNEY!
         </a>
       </div>
